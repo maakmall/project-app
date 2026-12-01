@@ -120,3 +120,46 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Welcome (loading) screen shown on first page load */
+.welcome-screen {
+  animation: welcome-fade-out 0.6s ease forwards 3.3s;
+}
+
+.welcome-text path {
+  stroke-dasharray: var(--path-length);
+  stroke-dashoffset: var(--path-length);
+  animation:
+    welcome-draw 1.2s ease forwards,
+    welcome-fill 0.4s ease forwards;
+}
+
+@keyframes welcome-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes welcome-fill {
+  to {
+    fill: #f9f9f9;
+  }
+}
+
+@keyframes welcome-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen {
+    animation-delay: 0.8s;
+  }
+  .welcome-text path {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: #f9f9f9;
+  }
+}
