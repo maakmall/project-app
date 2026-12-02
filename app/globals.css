@@ -167,3 +167,214 @@
     fill-opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Public site interactions (components/front)                         */
+/* ------------------------------------------------------------------ */
+
+/* Custom cursor: only mounted on mouse devices without reduced motion. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+html.custom-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: opacity 0.3s ease;
+}
+html[data-cursor-visible] .cursor-dot,
+html[data-cursor-visible] .cursor-ring {
+  opacity: 1;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+}
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid #fff;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.cursor-ring[data-state="hover"]::after {
+  transform: scale(1.5);
+  background: #fff;
+}
+.cursor-ring[data-state="text"]::after {
+  transform: scale(0.4);
+  opacity: 0;
+}
+.cursor-ring[data-pressed]::after {
+  transform: scale(0.75);
+}
+.cursor-ring[data-state="hover"][data-pressed]::after {
+  transform: scale(1.2);
+}
+.cursor-dot[data-state="hover"],
+.cursor-dot[data-state="text"] {
+  opacity: 0 !important;
+}
+
+/* Blinking block caret used by the typewriter and typed headings. */
+.type-caret {
+  display: inline-block;
+  width: 0.45ch;
+  height: 0.85em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Headings written letter by letter as they scroll into view. */
+.typed-char {
+  display: inline-block;
+  opacity: 0;
+}
+.typed-heading[data-typed="typing"] .typed-char,
+.typed-heading[data-typed="done"] .typed-char {
+  animation: typed-in 0.01s linear forwards;
+}
+@keyframes typed-in {
+  to {
+    opacity: 1;
+  }
+}
+.typed-heading-caret {
+  display: none;
+}
+.typed-heading[data-typed="typing"] .typed-heading-caret {
+  display: inline-block;
+}
+
+/* Scroll reveal: fade and slide up once visible. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+[data-reveal="left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+[data-reveal="right"] {
+  transform: translate3d(32px, 0, 0);
+}
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+.skill-tile[data-dragging] {
+  z-index: 10;
+  cursor: grabbing;
+  transition: none !important;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* Page enter transition (app/(front)/template.tsx). Uses only opacity at
+   rest so fixed and sticky children are not affected after it ends. */
+.page-enter {
+  animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+/* 3D tilt card with a glare that follows the cursor. */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 55%
+  );
+}
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+.tilt-card:not(.tilt-plain):hover {
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.45);
+}
+
+/* Endless skill strip. */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .marquee-track,
+  .type-caret {
+    animation: none;
+  }
+  .typed-char {
+    opacity: 1;
+    animation: none !important;
+  }
+  .typed-heading .typed-heading-caret {
+    display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

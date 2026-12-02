@@ -8,6 +8,8 @@ import { listVisibleEducations, type Education } from "@/lib/educations/queries"
 import { listVisibleExperiences, type Experience } from "@/lib/experiences/queries";
 import { employmentLabel, formatDuration, formatMonth, formatPeriod } from "@/lib/biodata/format";
 import { loadPublic } from "@/lib/public-data";
+import { TiltCard } from "@/components/front/tilt-card";
+import { TypedHeading } from "@/components/front/typed-heading";
 
 export const metadata: Metadata = {
   title: "About me",
@@ -27,12 +29,14 @@ export default async function About() {
   return (
     <div className="flex flex-col">
       <div className={`flex gap-12 items-center tracking-wide ${hasMore ? "lg:min-h-[calc(100dvh-8rem)]" : "h-full"}`}>
-        <div className={`flex-1 hidden lg:block relative ${hasMore ? "h-[60dvh]" : "h-9/12"}`}>
-          <Image src="/about.svg" alt="About me image" fill />
+        <div data-reveal="left" className={`flex-1 hidden lg:block ${hasMore ? "h-[60dvh]" : "h-9/12"}`}>
+          <TiltCard max={6} plain className="relative h-full">
+            <Image src="/about.svg" alt="About me image" fill />
+          </TiltCard>
         </div>
         <div className={`flex-1 font-bold space-y-3 lg:space-y-4 ${hasMore ? "" : "mb-20 lg:mb-0"}`}>
-          <h1 className="text-5xl lg:text-6xl xl:text-7xl">I&apos;m..</h1>
-          <p className="font-normal text-lg lg:text-md xl:text-xl text-gray-700">
+          <TypedHeading as="h1" text="I'm.." className="text-5xl lg:text-6xl xl:text-7xl" speed={90} />
+          <p data-reveal data-reveal-delay={250} className="font-normal text-lg lg:text-md xl:text-xl text-gray-700">
             A highly motivated individual with the ability to work independently
             or collaboratively in a team environment. Quick to adapt to new
             challenges and environments, with strong attention to detail and a
@@ -40,7 +44,7 @@ export default async function About() {
             communication skills, a strong sense of responsibility, and a
             continuous drive for personal and professional growth.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div data-reveal data-reveal-delay={400} className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/skills" className="underline underline-offset-3">See what can i do</Link>
             {hasMore && (
               <a href="#journey" className="inline-flex items-center gap-1.5 font-mono text-sm font-normal text-gray-500 hover:text-gray-900 transition-colors">
@@ -93,8 +97,8 @@ function Section({ index, title, children }: { index: string; title: string; chi
   return (
     <section className="grid gap-6 lg:grid-cols-[16rem_1fr] xl:grid-cols-[20rem_1fr] lg:gap-12">
       <div className="lg:sticky lg:top-16 self-start">
-        <p className="font-mono text-sm text-gray-500">{index}</p>
-        <h2 className="text-4xl xl:text-5xl font-bold">{title}</h2>
+        <p data-reveal className="font-mono text-sm text-gray-500">{index}</p>
+        <TypedHeading text={title} className="text-4xl xl:text-5xl font-bold" />
       </div>
       <div>{children}</div>
     </section>
@@ -115,7 +119,7 @@ function TimelineItem({
   children: React.ReactNode;
 }) {
   return (
-    <li className="relative pl-8 group">
+    <li data-reveal className="relative pl-8 group">
       <span
         className={`absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-white ring-1 ${current ? "bg-gray-900 ring-gray-900" : "bg-gray-300 ring-gray-300 group-hover:bg-gray-900 group-hover:ring-gray-900"} transition-colors`}
       />
@@ -212,7 +216,7 @@ function CertificationCard({ certification: c }: { certification: Certification 
   const cls =
     "group block h-full rounded-2xl border bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-gray-900 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)]";
   return (
-    <li>
+    <li data-reveal="scale">
       {href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
           {body}

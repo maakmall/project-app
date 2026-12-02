@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { markWelcomeDone } from "@/components/front/media";
 
 // "WELCOME" lettering, taken from the welcome screen on maakmall.github.io
 const letters = [
@@ -15,13 +16,21 @@ const letters = [
 
 const DRAW_DELAY_STEP = 0.3; // seconds between each letter starting to draw
 const TOTAL_DURATION = 5700; // ms before the screen is removed
+// The page starts animating as the screen begins to fade (see globals.css).
+const FADE_START = 4800;
+const FADE_START_REDUCED = 800;
 
 export function WelcomeScreen() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const done = setTimeout(markWelcomeDone, reduced ? FADE_START_REDUCED : FADE_START);
     const timer = setTimeout(() => setVisible(false), TOTAL_DURATION);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(done);
+      clearTimeout(timer);
+    };
   }, []);
 
   if (!visible) return null;

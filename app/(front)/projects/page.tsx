@@ -4,6 +4,9 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { listVisibleApplications } from "@/lib/applications/queries";
 import { loadPublic } from "@/lib/public-data";
+import { Magnetic } from "@/components/front/magnetic";
+import { TiltCard } from "@/components/front/tilt-card";
+import { TypedHeading } from "@/components/front/typed-heading";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -17,12 +20,10 @@ export default async function Projects() {
 
   return (
     <div className="tracking-wide space-y-10 lg:space-y-14 mb-20 lg:mb-0">
-      <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold">
-        My Projects
-      </h1>
+      <TypedHeading as="h1" text="My Projects" className="text-5xl lg:text-6xl xl:text-7xl font-bold" />
 
       {projects.length === 0 && (
-        <p className="text-lg text-gray-700">New projects are on the way. Check back soon.</p>
+        <p data-reveal className="text-lg text-gray-700">New projects are on the way. Check back soon.</p>
       )}
 
       <div className="space-y-14 lg:space-y-20">
@@ -40,21 +41,24 @@ export default async function Projects() {
               className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-center"
             >
               <div
-                className={`relative w-full lg:flex-1 aspect-[16/9] rounded-xl overflow-hidden border shadow-md bg-gray-100 ${index % 2 === 1 ? "lg:order-2" : ""}`}
+                data-reveal={index % 2 === 1 ? "right" : "left"}
+                className={`w-full lg:flex-1 ${index % 2 === 1 ? "lg:order-2" : ""}`}
               >
+                <TiltCard className="relative aspect-[16/9] rounded-xl overflow-hidden border shadow-md bg-gray-100">
                 {project.imageUrl && (
                   <Image
                     src={project.imageUrl}
                     alt={`${project.name} preview`}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover/tilt:scale-105"
                     priority={index === 0}
                   />
                 )}
+                </TiltCard>
               </div>
 
-              <div className="w-full lg:flex-1 space-y-4">
+              <div data-reveal data-reveal-delay={150} className="w-full lg:flex-1 space-y-4">
                 <h2 className="text-3xl lg:text-4xl font-bold">{project.name}</h2>
                 <p className="text-lg text-gray-700 whitespace-pre-line">{project.description}</p>
                 {project.skills.length > 0 && (
@@ -77,16 +81,13 @@ export default async function Projects() {
                 {links.length > 0 && (
                   <div className="flex gap-3">
                     {links.map((link) => (
-                      <Button
-                        key={link.href}
-                        variant="outline"
-                        className="rounded-full"
-                        asChild
-                      >
-                        <a href={link.href} target="_blank" rel="noopener noreferrer">
-                          {link.label}
-                        </a>
-                      </Button>
+                      <Magnetic key={link.href}>
+                        <Button variant="outline" className="rounded-full" asChild>
+                          <a href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label}
+                          </a>
+                        </Button>
+                      </Magnetic>
                     ))}
                   </div>
                 )}

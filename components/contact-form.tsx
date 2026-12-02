@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { Send, SendHorizonal } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/front/magnetic";
 import { Input } from "@/components/ui/input";
 import { useActionToast } from "@/hooks/use-action-toast";
 import { sendContactMessage, type ContactState } from "@/lib/messages/actions";
@@ -72,10 +73,12 @@ export function ContactForm() {
       />
       <FieldError errors={errors?.message} />
       <div className="flex items-center justify-end gap-4">
-        <Button type="submit" className="rounded-full" disabled={pending}>
-          {pending ? <SendHorizonal className="animate-pulse" /> : <Send />}
-          {pending ? "Sending..." : "Send"}
-        </Button>
+        <Magnetic>
+          <Button type="submit" className="rounded-full" disabled={pending}>
+            {pending ? <SendHorizonal className="animate-pulse" /> : <Send />}
+            {pending ? "Sending..." : "Send"}
+          </Button>
+        </Magnetic>
       </div>
     </form>
   );
