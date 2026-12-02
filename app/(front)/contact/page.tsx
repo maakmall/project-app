@@ -6,35 +6,40 @@ import {
   IconMail,
 } from "@tabler/icons-react";
 import { Metadata } from "next";
+import { getContactInfo } from "@/lib/contact/queries";
 
 export const metadata: Metadata = {
   title: "Contact",
 };
 
-const socials = [
-  {
-    icon: IconMail,
-    label: "makmal316@gmail.com",
-    href: "mailto:makmal316@gmail.com",
-  },
-  {
-    icon: IconBrandInstagram,
-    label: "maakmall",
-    href: "https://www.instagram.com/maakmall",
-  },
-  {
-    icon: IconBrandLinkedin,
-    label: "maakmall",
-    href: "https://www.linkedin.com/in/maakmall",
-  },
-  {
-    icon: IconBrandGithub,
-    label: "maakmall",
-    href: "https://github.com/maakmall",
-  },
-];
+// Static page, refreshed hourly and right after the details are saved in /dashboard/account.
+export const revalidate = 3600;
 
-export default function Contact() {
+export default async function Contact() {
+  const contact = await getContactInfo();
+  const socials = [
+    contact.email && {
+      icon: IconMail,
+      label: contact.email,
+      href: `mailto:${contact.email}`,
+    },
+    contact.instagram && {
+      icon: IconBrandInstagram,
+      label: contact.instagram,
+      href: `https://www.instagram.com/${contact.instagram}`,
+    },
+    contact.linkedin && {
+      icon: IconBrandLinkedin,
+      label: contact.linkedin,
+      href: `https://www.linkedin.com/in/${contact.linkedin}`,
+    },
+    contact.github && {
+      icon: IconBrandGithub,
+      label: contact.github,
+      href: `https://github.com/${contact.github}`,
+    },
+  ].filter((s) => !!s);
+
   return (
     <div className="flex flex-col lg:flex-row gap-12 lg:h-full lg:items-center justify-center tracking-wide mb-20 lg:mb-0">
       <div className="lg:flex-1 w-full space-y-3 lg:space-y-4">

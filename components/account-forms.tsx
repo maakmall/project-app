@@ -4,6 +4,8 @@ import { useActionState } from "react";
 import { IconLoader2 } from "@tabler/icons-react";
 
 import { changePassword, updateProfile, type FormState } from "@/lib/account/actions";
+import { updateContactInfo, type ContactFormState } from "@/lib/contact/actions";
+import type { ContactInfo } from "@/lib/contact/queries";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -28,7 +30,7 @@ function Field({
   ...input
 }: React.ComponentProps<typeof Input> & { id: string; label: string; error?: string[]; hint?: string }) {
   return (
-    <div className="grid gap-2">
+    <div className="grid content-start gap-2">
       <Label htmlFor={id}>{label}</Label>
       {type === "password" ? (
         <PasswordInput id={id} name={name ?? id} aria-invalid={!!error} {...input} />
@@ -143,6 +145,67 @@ export function PasswordForm() {
         </CardContent>
         <CardFooter className="mt-auto justify-end pt-6">
           <SubmitButton pending={pending}>Change password</SubmitButton>
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}
+
+export function ContactDetailsForm({ initial }: { initial: ContactInfo }) {
+  const [state, action, pending] = useActionState<ContactFormState, FormData>(
+    updateContactInfo,
+    undefined,
+  );
+  useActionToast(state);
+  const values = state?.values ?? initial;
+  const errors = state?.fieldErrors;
+
+  return (
+    <Card className="h-full">
+      <CardHeader>
+        <CardTitle>Contact</CardTitle>
+        <CardDescription>
+          Shown on the public Contact page. Leave a field empty to hide it.
+        </CardDescription>
+      </CardHeader>
+      <form action={action} noValidate className="flex flex-1 flex-col">
+        <CardContent className="grid gap-4 md:grid-cols-2">
+          <Field
+            id="contactEmail"
+            name="email"
+            label="Email"
+            type="email"
+            placeholder="you@example.com"
+            defaultValue={values.email}
+            error={errors?.email}
+          />
+          <Field
+            id="instagram"
+            label="Instagram username"
+            placeholder="username"
+            defaultValue={values.instagram}
+            error={errors?.instagram}
+            hint="instagram.com/username"
+          />
+          <Field
+            id="linkedin"
+            label="LinkedIn username"
+            placeholder="username"
+            defaultValue={values.linkedin}
+            error={errors?.linkedin}
+            hint="linkedin.com/in/username"
+          />
+          <Field
+            id="github"
+            label="GitHub username"
+            placeholder="username"
+            defaultValue={values.github}
+            error={errors?.github}
+            hint="github.com/username"
+          />
+        </CardContent>
+        <CardFooter className="mt-auto justify-end pt-6">
+          <SubmitButton pending={pending}>Save contact</SubmitButton>
         </CardFooter>
       </form>
     </Card>
