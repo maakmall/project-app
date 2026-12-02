@@ -19,7 +19,7 @@ export type ApplicationFormState =
 
 export type ActionResult = { success?: string; error?: string };
 
-export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 const optionalUrl = z
   .string()
