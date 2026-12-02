@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { IconAlertCircle, IconCircleCheck, IconLoader2 } from "@tabler/icons-react";
+import { IconLoader2 } from "@tabler/icons-react";
 
 import { changePassword, updateProfile, type FormState } from "@/lib/account/actions";
 import { Button } from "@/components/ui/button";
@@ -15,32 +15,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-function Status({ state }: { state: FormState }) {
-  if (state?.success) {
-    return (
-      <div
-        role="status"
-        className="flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400"
-      >
-        <IconCircleCheck className="size-4 shrink-0" />
-        <span>{state.success}</span>
-      </div>
-    );
-  }
-  if (state?.error) {
-    return (
-      <div
-        role="alert"
-        className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-      >
-        <IconAlertCircle className="size-4 shrink-0" />
-        <span>{state.error}</span>
-      </div>
-    );
-  }
-  return null;
-}
+import { PasswordInput } from "@/components/ui/password-input";
+import { useActionToast } from "@/hooks/use-action-toast";
 
 function Field({
   id,
@@ -48,12 +24,17 @@ function Field({
   label,
   error,
   hint,
+  type,
   ...input
 }: React.ComponentProps<typeof Input> & { id: string; label: string; error?: string[]; hint?: string }) {
   return (
     <div className="grid gap-2">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} name={name ?? id} aria-invalid={!!error} {...input} />
+      {type === "password" ? (
+        <PasswordInput id={id} name={name ?? id} aria-invalid={!!error} {...input} />
+      ) : (
+        <Input id={id} name={name ?? id} type={type} aria-invalid={!!error} {...input} />
+      )}
       {error ? (
         <p className="text-sm text-destructive">{error[0]}</p>
       ) : hint ? (
@@ -74,17 +55,17 @@ function SubmitButton({ pending, children }: { pending: boolean; children: React
 
 export function ProfileForm({ name, email }: { name: string; email: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(updateProfile, undefined);
+  useActionToast(state);
   const values = state?.values ?? { name, email };
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle>Profile</CardTitle>
         <CardDescription>Your name and the email you use to sign in.</CardDescription>
       </CardHeader>
-      <form action={action} noValidate>
+      <form action={action} noValidate className="flex flex-1 flex-col">
         <CardContent className="grid gap-4">
-          <Status state={state} />
           <Field
             id="name"
             label="Name"
@@ -112,7 +93,7 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
             hint="Only needed when you change your email."
           />
         </CardContent>
-        <CardFooter className="mt-6 justify-end">
+        <CardFooter className="mt-auto justify-end pt-6">
           <SubmitButton pending={pending}>Save profile</SubmitButton>
         </CardFooter>
       </form>
@@ -122,18 +103,18 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
 
 export function PasswordForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(changePassword, undefined);
+  useActionToast(state);
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle>Password</CardTitle>
         <CardDescription>
           Changing your password signs you out on every other device.
         </CardDescription>
       </CardHeader>
-      <form action={action} noValidate>
+      <form action={action} noValidate className="flex flex-1 flex-col">
         <CardContent className="grid gap-4">
-          <Status state={state} />
           <Field
             id="currentPassword"
             label="Current password"
@@ -160,7 +141,7 @@ export function PasswordForm() {
             required
           />
         </CardContent>
-        <CardFooter className="mt-6 justify-end">
+        <CardFooter className="mt-auto justify-end pt-6">
           <SubmitButton pending={pending}>Change password</SubmitButton>
         </CardFooter>
       </form>

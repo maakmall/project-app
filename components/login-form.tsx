@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { IconAlertCircle, IconCode, IconLoader2 } from "@tabler/icons-react";
+import { IconCode, IconLoader2 } from "@tabler/icons-react";
 
 import { login, type LoginState } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
@@ -14,9 +14,12 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
+import { useActionToast } from "@/hooks/use-action-toast";
 
 export function LoginForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, undefined);
+  useActionToast(state);
 
   return (
     <Card className="w-full max-w-sm">
@@ -30,16 +33,6 @@ export function LoginForm({ next }: { next?: string }) {
       <CardContent>
         <form action={action} className="grid gap-4" noValidate>
           {next ? <input type="hidden" name="next" value={next} /> : null}
-
-          {state?.error ? (
-            <div
-              role="alert"
-              className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-            >
-              <IconAlertCircle className="mt-0.5 size-4 shrink-0" />
-              <span>{state.error}</span>
-            </div>
-          ) : null}
 
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
@@ -61,10 +54,9 @@ export function LoginForm({ next }: { next?: string }) {
 
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               autoComplete="current-password"
               aria-invalid={!!state?.fieldErrors?.password}
               required
