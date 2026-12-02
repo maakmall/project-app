@@ -53,7 +53,7 @@ const data = {
     },
     {
       title: "Messages",
-      url: "/messages",
+      url: "/dashboard/messages",
       icon: IconBrandHipchat,
     },
     {
@@ -117,9 +117,11 @@ const data = {
 
 export function AppSidebar({
   user,
+  unreadMessages = 0,
   ...props
 }: React.ComponentProps<typeof Sidebar> & {
   user: { name: string; email: string; avatar: string }
+  unreadMessages?: number
 }) {
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -139,7 +141,7 @@ export function AppSidebar({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={data.navMain} badges={{ "/dashboard/messages": unreadMessages }} />
         <NavDocuments items={data.documents} />
         <NavData items={data.master} />
       </SidebarContent>

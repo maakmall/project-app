@@ -14,12 +14,15 @@ import { usePathname } from "next/navigation";
 
 export function NavMain({
   items,
+  badges = {},
 }: {
   items: {
     title: string;
     url: string;
     icon: Icon;
   }[];
+  /** Optional count shown next to an item, keyed by its url. Hidden when 0. */
+  badges?: Record<string, number>;
 }) {
   const pathname = usePathname();
 
@@ -32,14 +35,20 @@ export function NavMain({
               <SidebarMenuButton
                 asChild
                 tooltip={item.title}
-                isActive={pathname === item.url}
+                isActive={
+                  item.url === "/dashboard"
+                    ? pathname === item.url
+                    : pathname === item.url || pathname.startsWith(`${item.url}/`)
+                }
               >
                 <Link href={item.url}>
                   <item.icon stroke={1.5} />
                   <span>{item.title}</span>
                 </Link>
               </SidebarMenuButton>
-              { item.title === "Messages" && <SidebarMenuBadge>3</SidebarMenuBadge>}
+              {badges[item.url] ? (
+                <SidebarMenuBadge>{badges[item.url] > 99 ? "99+" : badges[item.url]}</SidebarMenuBadge>
+              ) : null}
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

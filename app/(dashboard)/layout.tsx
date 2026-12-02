@@ -2,6 +2,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { requireUser } from "@/lib/auth/dal";
+import { countUnreadMessages } from "@/lib/messages/queries";
 
 export default async function DashboardLayout({
   children,
@@ -9,6 +10,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }>) {
   const user = await requireUser();
+  const unreadMessages = await countUnreadMessages();
 
   return (
     <SidebarProvider
@@ -22,6 +24,7 @@ export default async function DashboardLayout({
       <AppSidebar
         variant="inset"
         user={{ name: user.name, email: user.email, avatar: user.avatarUrl ?? "" }}
+        unreadMessages={unreadMessages}
       />
       <SidebarInset>
         <SiteHeader />
