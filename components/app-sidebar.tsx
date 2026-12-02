@@ -97,17 +97,17 @@ const data = {
         },
         {
           name: "Experiences",
-          url: "/experiences",
+          url: "/dashboard/experiences",
           icon: IconBrain,
         },
         {
           name: "Educations",
-          url: "/educations",
+          url: "/dashboard/educations",
           icon: IconFlask2,
         },
         {
           name: "Certifications",
-          url: "/certifications",
+          url: "/dashboard/certifications",
           icon: IconCertificate,
         },
       ]
