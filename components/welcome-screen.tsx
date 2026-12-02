@@ -14,7 +14,7 @@ const letters = [
 ];
 
 const DRAW_DELAY_STEP = 0.3; // seconds between each letter starting to draw
-const TOTAL_DURATION = 4000; // ms before the screen is removed
+const TOTAL_DURATION = 4700; // ms before the screen is removed
 
 export function WelcomeScreen() {
   const [visible, setVisible] = useState(true);
@@ -30,7 +30,7 @@ export function WelcomeScreen() {
     <div
       role="status"
       aria-label="Loading"
-      className="welcome-screen fixed inset-0 z-[100] flex items-center justify-center bg-gray-900"
+      className="welcome-screen fixed inset-0 z-[100] flex items-center justify-center bg-primary"
     >
       <svg
         viewBox="0 0 605 101"
@@ -43,11 +43,12 @@ export function WelcomeScreen() {
             key={index}
             d={letter.d}
             stroke="#f9f9f9"
+            fill="#f9f9f9"
             strokeWidth={4}
             style={
               {
                 "--path-length": `${letter.length}px`,
-                animationDelay: `${index * DRAW_DELAY_STEP}s, 2.9s`,
+                animationDelay: `${index * DRAW_DELAY_STEP}s, 3s`,
               } as React.CSSProperties
             }
           />

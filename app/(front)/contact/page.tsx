@@ -47,7 +47,7 @@ export default function Contact() {
         <ContactForm />
       </div>
 
-      <div className="lg:flex-1 w-full flex lg:flex-col justify-evenly lg:justify-center gap-6 lg:pl-12 lg:border-l-2">
+      <div className="lg:flex-1 w-full flex lg:flex-col justify-evenly lg:justify-center gap-6 lg:pl-12 lg:border-l">
         {socials.map((social) => (
           <a
             key={social.href}

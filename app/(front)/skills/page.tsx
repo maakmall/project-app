@@ -43,7 +43,7 @@ export default function Skills() {
             key={group.title}
             className="rounded-xl border shadow-sm overflow-hidden bg-white"
           >
-            <h2 className="bg-gray-900 text-white text-center font-semibold py-2 lg:text-lg">
+            <h2 className="bg-primary text-primary-foreground text-center font-semibold py-2 lg:text-lg">
               {group.title}
             </h2>
             <ul className="p-4 lg:p-6 space-y-2">
@@ -52,7 +52,7 @@ export default function Skills() {
                   key={item}
                   className="font-mono text-base lg:text-lg text-gray-700 flex items-center gap-2"
                 >
-                  <span className="size-1.5 rounded-full bg-gray-900" />
+                  <span className="size-1.5 shrink-0 rounded-full bg-primary" />
                   {item}
                 </li>
               ))}

@@ -123,15 +123,16 @@
 
 /* Welcome (loading) screen shown on first page load */
 .welcome-screen {
-  animation: welcome-fade-out 0.6s ease forwards 3.3s;
+  animation: welcome-fade-out 0.6s ease-in-out forwards 4s;
 }
 
 .welcome-text path {
   stroke-dasharray: var(--path-length);
   stroke-dashoffset: var(--path-length);
+  fill-opacity: 0;
   animation:
     welcome-draw 1.2s ease forwards,
-    welcome-fill 0.4s ease forwards;
+    welcome-fill 0.8s ease-in-out forwards;
 }
 
 @keyframes welcome-draw {
@@ -141,8 +142,11 @@
 }
 
 @keyframes welcome-fill {
+  from {
+    fill-opacity: 0;
+  }
   to {
-    fill: #f9f9f9;
+    fill-opacity: 1;
   }
 }
 
@@ -160,6 +164,6 @@
   .welcome-text path {
     animation: none;
     stroke-dashoffset: 0;
-    fill: #f9f9f9;
+    fill-opacity: 1;
   }
 }
