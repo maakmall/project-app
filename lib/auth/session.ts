@@ -76,6 +76,13 @@ export async function validateSession(): Promise<SessionUser | null> {
   return { id: row.id, name: row.name, email: row.email, avatarUrl: row.avatar_url };
 }
 
+/** Signs the user out everywhere except the current browser (used after a password change). */
+export async function deleteOtherSessions(userId: string): Promise<void> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const currentId = token ? hashToken(token) : "";
+  await sql`DELETE FROM sessions WHERE user_id = ${userId} AND id <> ${currentId}`;
+}
+
 export async function deleteSession(): Promise<void> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;

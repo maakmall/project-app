@@ -7,8 +7,8 @@ import { burnPasswordCheck, verifyPassword } from "./password";
 import { createSession, deleteSession, getClientIp } from "./session";
 
 const LoginSchema = z.object({
-  email: z.email({ error: "Masukkan email yang valid." }).trim().toLowerCase(),
-  password: z.string().min(1, { error: "Password wajib diisi." }),
+  email: z.email({ error: "Enter a valid email address." }).trim().toLowerCase(),
+  password: z.string().min(1, { error: "Password is required." }),
 });
 
 export type LoginState =
@@ -53,7 +53,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     Number(counts.by_email) >= MAX_FAILED_PER_EMAIL ||
     Number(counts.by_ip) >= MAX_FAILED_PER_IP
   ) {
-    return { error: "Terlalu banyak percobaan gagal. Coba lagi dalam 15 menit.", email: rawEmail };
+    return { error: "Too many failed attempts. Try again in 15 minutes.", email: rawEmail };
   }
 
   const [user] = await sql`
@@ -69,7 +69,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   await sql`INSERT INTO login_attempts (email, ip_address, success) VALUES (${email}, ${ip}, ${ok})`;
 
   if (!ok) {
-    return { error: "Email atau password salah.", email: rawEmail };
+    return { error: "Incorrect email or password.", email: rawEmail };
   }
 
   await sql`UPDATE users SET last_login_at = now() WHERE id = ${user.id}`;

@@ -24,8 +24,8 @@ export function LoginForm({ next }: { next?: string }) {
         <div className="mx-auto mb-2 flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <IconCode className="size-5" />
         </div>
-        <CardTitle className="text-xl">Masuk ke Dashboard</CardTitle>
-        <CardDescription>Gunakan email dan password akun admin kamu.</CardDescription>
+        <CardTitle className="text-xl">Sign in to Dashboard</CardTitle>
+        <CardDescription>Use your admin account email and password.</CardDescription>
       </CardHeader>
       <CardContent>
         <form action={action} className="grid gap-4" noValidate>
@@ -48,7 +48,7 @@ export function LoginForm({ next }: { next?: string }) {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="nama@email.com"
+              placeholder="you@example.com"
               defaultValue={state?.email}
               aria-invalid={!!state?.fieldErrors?.email}
               required
@@ -76,7 +76,7 @@ export function LoginForm({ next }: { next?: string }) {
 
           <Button type="submit" className="w-full cursor-pointer" disabled={pending}>
             {pending ? <IconLoader2 className="size-4 animate-spin" /> : null}
-            {pending ? "Memproses..." : "Masuk"}
+            {pending ? "Signing in..." : "Sign in"}
           </Button>
         </form>
       </CardContent>
