@@ -123,7 +123,7 @@
 
 /* Welcome (loading) screen shown on first page load */
 .welcome-screen {
-  animation: welcome-fade-out 0.6s ease-in-out forwards 4s;
+  animation: welcome-fade-out 0.8s ease-in-out forwards 4.8s;
 }
 
 .welcome-text path {
@@ -131,7 +131,7 @@
   stroke-dashoffset: var(--path-length);
   fill-opacity: 0;
   animation:
-    welcome-draw 1.2s ease forwards,
+    welcome-draw 2s ease forwards,
     welcome-fill 0.8s ease-in-out forwards;
 }
 

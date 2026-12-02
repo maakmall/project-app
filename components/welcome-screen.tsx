@@ -14,7 +14,7 @@ const letters = [
 ];
 
 const DRAW_DELAY_STEP = 0.3; // seconds between each letter starting to draw
-const TOTAL_DURATION = 4700; // ms before the screen is removed
+const TOTAL_DURATION = 5700; // ms before the screen is removed
 
 export function WelcomeScreen() {
   const [visible, setVisible] = useState(true);
@@ -48,7 +48,7 @@ export function WelcomeScreen() {
             style={
               {
                 "--path-length": `${letter.length}px`,
-                animationDelay: `${index * DRAW_DELAY_STEP}s, 3s`,
+                animationDelay: `${index * DRAW_DELAY_STEP}s, 3.8s`,
               } as React.CSSProperties
             }
           />
