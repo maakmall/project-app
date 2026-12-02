@@ -48,7 +48,7 @@ const data = {
     },
     {
       title: "Applications",
-      url: "/applications",
+      url: "/dashboard/applications",
       icon: IconApps,
     },
     {
@@ -92,7 +92,7 @@ const data = {
       items: [
         {
           name: "Skills",
-          url: "/skills",
+          url: "/dashboard/skills",
           icon: IconTool,
         },
         {
