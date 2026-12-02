@@ -88,11 +88,33 @@ export async function readUpload(
   return { body: new Uint8Array(await file.arrayBuffer()), type: file.type };
 }
 
-/** Downloads a Simple Icons logo (brand colour SVG) so it can be stored in our bucket. */
+/**
+ * Downloads a Simple Icons logo so it can be stored in our bucket. Tries the brand-colour
+ * SVG from cdn.simpleicons.org first, then the plain SVG from the npm package on jsDelivr.
+ */
 export async function fetchSimpleIcon(slug: string): Promise<Uint8Array | null> {
-  const res = await fetch(`https://cdn.simpleicons.org/${encodeURIComponent(slug)}`, { cache: "no-store" });
-  if (!res.ok) return null;
-  const type = res.headers.get("content-type") ?? "";
-  if (!type.includes("svg")) return null;
-  return new Uint8Array(await res.arrayBuffer());
+  const safe = encodeURIComponent(slug);
+  const sources = [
+    `https://cdn.simpleicons.org/${safe}`,
+    `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${safe}.svg`,
+  ];
+  for (const url of sources) {
+    try {
+      const res = await fetch(url, {
+        cache: "no-store",
+        headers: { Accept: "image/svg+xml,*/*", "User-Agent": "Mozilla/5.0 (compatible; portfolio-dashboard)" },
+      });
+      if (!res.ok) {
+        console.error("Simple Icons fetch failed", url, res.status);
+        continue;
+      }
+      const body = new Uint8Array(await res.arrayBuffer());
+      const head = new TextDecoder().decode(body.slice(0, 200)).trimStart();
+      if (head.startsWith("<svg") || head.startsWith("<?xml")) return body;
+      console.error("Simple Icons fetch returned non-SVG", url, res.headers.get("content-type"));
+    } catch (err) {
+      console.error("Simple Icons fetch error", url, err);
+    }
+  }
+  return null;
 }
