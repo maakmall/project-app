@@ -7,10 +7,15 @@ import { loadPublic } from "@/lib/public-data";
 import { Magnetic } from "@/components/front/magnetic";
 import { TiltCard } from "@/components/front/tilt-card";
 import { TypedHeading } from "@/components/front/typed-heading";
+import { JsonLd } from "@/components/json-ld";
+import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
-};
+  description:
+    "Web projects built by Muhammad Akmal: web applications, back end systems and websites, with screenshots, tech stack, live previews and source code.",
+  path: "/projects",
+});
 
 // Static page, refreshed hourly and right after an application is saved in the dashboard.
 export const revalidate = 3600;
@@ -20,6 +25,34 @@ export default async function Projects() {
 
   return (
     <div className="tracking-wide space-y-10 lg:space-y-14 mb-20 lg:mb-0">
+      {projects.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            url: absoluteUrl("/projects"),
+            name: `Projects by ${PERSON_NAME}`,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: projects.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                  "@type": "CreativeWork",
+                  name: p.name,
+                  description: p.description,
+                  ...(p.imageUrl ? { image: p.imageUrl } : {}),
+                  ...(p.previewUrl ? { url: p.previewUrl } : {}),
+                  ...(p.isOpenSource && p.repository ? { sameAs: p.repository } : {}),
+                  keywords: p.skills.map((s) => s.name).join(", "),
+                  dateModified: p.updatedAt,
+                  creator: { "@id": PERSON_ID },
+                },
+              })),
+            },
+          }}
+        />
+      )}
       <TypedHeading as="h1" text="My Projects" className="text-5xl lg:text-6xl xl:text-7xl font-bold" />
 
       {projects.length === 0 && (
@@ -48,7 +81,7 @@ export default async function Projects() {
                 {project.imageUrl && (
                   <Image
                     src={project.imageUrl}
-                    alt={`${project.name} preview`}
+                    alt={`Screenshot of ${project.name}, a project by ${PERSON_NAME}`}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover/tilt:scale-105"

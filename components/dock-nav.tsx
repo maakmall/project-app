@@ -25,12 +25,13 @@ export function DockNav() {
 
   return (
     <TooltipProvider>
-      <nav className="fixed left-1/2 -translate-x-1/2 bottom-6 lg:bottom-auto lg:translate-x-0 lg:left-8 lg:top-1/2 lg:-translate-y-1/2 z-50 flex lg:flex-col gap-1 bg-white shadow rounded-full p-1 border">
+      <nav aria-label="Main" className="fixed left-1/2 -translate-x-1/2 bottom-6 lg:bottom-auto lg:translate-x-0 lg:left-8 lg:top-1/2 lg:-translate-y-1/2 z-50 flex lg:flex-col gap-1 bg-white shadow rounded-full p-1 border">
         {navItems.map((item, index) => (
           <Tooltip key={index}>
             <TooltipTrigger asChild>
               <Link
                 href={item.href}
+                aria-label={item.label}
                 className={`flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100 transition-colors ${pathname == item.href && "bg-gray-200"}`}
               >
                 <item.icon className="h-5 w-5" strokeWidth={1.5} />

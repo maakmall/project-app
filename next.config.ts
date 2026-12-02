@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: {
+    formats: ["image/avif", "image/webp"],
     // Neon Object Storage (public bucket "portfolio-media").
     remotePatterns: [{ protocol: "https", hostname: "**.aws.neon.tech", pathname: "/portfolio-media/**" }],
   },

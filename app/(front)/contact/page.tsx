@@ -9,10 +9,14 @@ import { Metadata } from "next";
 import { getContactInfo } from "@/lib/contact/queries";
 import { Magnetic } from "@/components/front/magnetic";
 import { TypedHeading } from "@/components/front/typed-heading";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-};
+  description:
+    "Contact Muhammad Akmal for freelance web development, job opportunities or collaboration. Send a message or reach out via email, LinkedIn or GitHub.",
+  path: "/contact",
+});
 
 // Static page, refreshed hourly and right after the details are saved in /dashboard/account.
 export const revalidate = 3600;

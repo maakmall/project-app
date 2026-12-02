@@ -4,10 +4,15 @@ import { listVisibleSkills } from "@/lib/skills/queries";
 import { loadPublic } from "@/lib/public-data";
 import { SkillGrid, SkillMarquee, type PublicSkill } from "@/components/front/skill-grid";
 import { TypedHeading } from "@/components/front/typed-heading";
+import { JsonLd } from "@/components/json-ld";
+import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Skills",
-};
+  description:
+    "Tech stack and skills of Muhammad Akmal: back end development with PHP, Node.js and MySQL, plus full stack work with HTML, CSS, Bootstrap and Tailwind CSS.",
+  path: "/skills",
+});
 
 // Static page, refreshed hourly and right after a skill is saved in the dashboard.
 export const revalidate = 3600;
@@ -19,6 +24,16 @@ export default async function Skills() {
 
   return (
     <div className="flex flex-col lg:flex-row gap-12 lg:h-full lg:items-center justify-center tracking-wide mb-20 lg:mb-0">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": PERSON_ID,
+          name: PERSON_NAME,
+          url: absoluteUrl("/"),
+          knowsAbout: skills.map((s) => s.name),
+        }}
+      />
       <div className="lg:flex-1 font-bold space-y-3 lg:space-y-4">
         <TypedHeading as="h1" text="My Skills" className="text-5xl lg:text-6xl xl:text-7xl" />
         <div data-reveal data-reveal-delay={200} className="font-normal text-lg lg:text-md xl:text-xl text-gray-700 space-y-3">

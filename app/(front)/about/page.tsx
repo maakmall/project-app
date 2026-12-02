@@ -10,10 +10,15 @@ import { employmentLabel, formatDuration, formatMonth, formatPeriod } from "@/li
 import { loadPublic } from "@/lib/public-data";
 import { TiltCard } from "@/components/front/tilt-card";
 import { TypedHeading } from "@/components/front/typed-heading";
+import { JsonLd } from "@/components/json-ld";
+import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "About me",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Me",
+  description:
+    "About Muhammad Akmal: a web developer from Indonesia. Work experience, education and certifications in back end and full stack web development.",
+  path: "/about",
+});
 
 // Static page, refreshed hourly and right after an entry is saved in the dashboard.
 export const revalidate = 3600;
@@ -28,10 +33,11 @@ export default async function About() {
 
   return (
     <div className="flex flex-col">
+      <JsonLd data={aboutJsonLd(experiences, educations, certifications)} />
       <div className={`flex gap-12 items-center tracking-wide ${hasMore ? "lg:min-h-[calc(100dvh-8rem)]" : "h-full"}`}>
         <div data-reveal="left" className={`flex-1 hidden lg:block ${hasMore ? "h-[60dvh]" : "h-9/12"}`}>
           <TiltCard max={6} plain className="relative h-full">
-            <Image src="/about.svg" alt="About me image" fill />
+            <Image src="/about.svg" alt="Illustration of Muhammad Akmal at work" fill />
           </TiltCard>
         </div>
         <div className={`flex-1 font-bold space-y-3 lg:space-y-4 ${hasMore ? "" : "mb-20 lg:mb-0"}`}>
@@ -111,10 +117,12 @@ function Timeline({ children }: { children: React.ReactNode }) {
 
 function TimelineItem({
   logoUrl,
+  logoAlt,
   current,
   children,
 }: {
   logoUrl: string | null;
+  logoAlt: string;
   current: boolean;
   children: React.ReactNode;
 }) {
@@ -126,7 +134,7 @@ function TimelineItem({
       <div className="flex gap-4">
         {logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoUrl} alt="" loading="lazy" className="size-12 shrink-0 rounded-xl border bg-white object-contain p-1.5" />
+          <img src={logoUrl} alt={logoAlt} loading="lazy" className="size-12 shrink-0 rounded-xl border bg-white object-contain p-1.5" />
         )}
         <div className="min-w-0 flex-1 space-y-1">{children}</div>
       </div>
@@ -150,7 +158,7 @@ function Description({ text }: { text: string }) {
 
 function ExperienceItem({ experience: e }: { experience: Experience }) {
   return (
-    <TimelineItem logoUrl={e.logoUrl} current={e.end === null}>
+    <TimelineItem logoUrl={e.logoUrl} logoAlt={`${e.company} logo`} current={e.end === null}>
       <Period start={e.start} end={e.end} extra={formatDuration(e.start, e.end)} />
       <h3 className="text-xl lg:text-2xl font-bold leading-snug">{e.role}</h3>
       <p className="text-gray-700">
@@ -175,7 +183,7 @@ function ExperienceItem({ experience: e }: { experience: Experience }) {
 function EducationItem({ education: e }: { education: Education }) {
   const study = [e.degree, e.fieldOfStudy].filter(Boolean).join(", ");
   return (
-    <TimelineItem logoUrl={e.logoUrl} current={e.end === null}>
+    <TimelineItem logoUrl={e.logoUrl} logoAlt={`${e.institution} logo`} current={e.end === null}>
       <Period start={e.start} end={e.end} extra={e.grade} />
       <h3 className="text-xl lg:text-2xl font-bold leading-snug">{e.institution}</h3>
       {study && <p className="text-gray-700">{study}</p>}
@@ -226,4 +234,43 @@ function CertificationCard({ certification: c }: { certification: Certification 
       )}
     </li>
   );
+}
+
+/** ProfilePage + Person details (current jobs, schools, certificates) for search engines. */
+function aboutJsonLd(experiences: Experience[], educations: Education[], certifications: Certification[]) {
+  const current = experiences.filter((e) => e.end === null);
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/about"),
+    name: `About ${PERSON_NAME}`,
+    mainEntity: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
+      url: absoluteUrl("/"),
+      ...(current[0] ? { jobTitle: current[0].role } : {}),
+      worksFor: current.map((e) => ({
+        "@type": "Organization",
+        name: e.company,
+        ...(e.companyUrl ? { url: e.companyUrl } : {}),
+      })),
+      alumniOf: educations.map((e) => ({ "@type": "EducationalOrganization", name: e.institution })),
+      hasOccupation: experiences.map((e) => ({
+        "@type": "Role",
+        roleName: e.role,
+        startDate: e.start,
+        ...(e.end ? { endDate: e.end } : {}),
+        ...(e.description ? { description: e.description } : {}),
+      })),
+      hasCredential: certifications.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.name,
+        credentialCategory: "certificate",
+        recognizedBy: { "@type": "Organization", name: c.issuer },
+        dateCreated: c.issued,
+        ...(c.credentialUrl ? { url: c.credentialUrl } : {}),
+      })),
+    },
+  };
 }

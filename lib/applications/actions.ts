@@ -46,6 +46,7 @@ const ApplicationSchema = z
 
 function revalidateApplications() {
   revalidatePath("/projects");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/skills");
   revalidatePath("/dashboard/applications", "layout");
   revalidatePath("/dashboard/skills");

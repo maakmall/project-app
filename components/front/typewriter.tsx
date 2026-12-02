@@ -56,7 +56,7 @@ export function Typewriter({
 
   return (
     <span>
-      <span className="sr-only">{words[0]}</span>
+      <span className="sr-only">{words.join(", ")}</span>
       <span aria-hidden>
         {text}
         <span className="type-caret" />
