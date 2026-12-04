@@ -16,7 +16,7 @@ import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/sit
 export const metadata: Metadata = pageMetadata({
   title: "About Me",
   description:
-    "About Muhammad Akmal: a web developer from Indonesia. Work experience, education and certifications in back end and full stack web development.",
+    "About Muhammad Akmal, a web developer from Indonesia: work experience, education and certifications.",
   path: "/about",
 });
 

@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ title: "About Muhammad Akmal" });
+  return renderOgImage({ title: "About Muhammad Akmal", cta: "See my journey" });
 }

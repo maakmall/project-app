@@ -8,7 +8,7 @@ export const PERSON_NAME = "Muhammad Akmal";
 export const JOB_TITLE = "Full Stack & Back End Web Developer";
 
 export const SITE_DESCRIPTION =
-  "Portfolio of Muhammad Akmal (Akmal Dev), a web developer from Indonesia focused on back end and full stack development with PHP, Node.js and MySQL. See projects, skills and experience, and get in touch for freelance work or job opportunities.";
+  "Muhammad Akmal, a back end and full stack web developer from Indonesia (PHP, Node.js, MySQL). See my projects and hire me.";
 
 export const SITE_KEYWORDS = [
   "Muhammad Akmal",

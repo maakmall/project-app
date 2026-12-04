@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ title: `Hi, I'm ${PERSON_NAME}`, subtitle: JOB_TITLE });
+  return renderOgImage({ title: `Hi, I'm ${PERSON_NAME}`, subtitle: JOB_TITLE, cta: "View my portfolio" });
 }

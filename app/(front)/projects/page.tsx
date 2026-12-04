@@ -13,7 +13,7 @@ import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/sit
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
-    "Web projects built by Muhammad Akmal: web applications, back end systems and websites, with screenshots, tech stack, live previews and source code.",
+    "Web apps and back end systems built by Muhammad Akmal, with screenshots, tech stack, live previews and source code.",
   path: "/projects",
 });
 

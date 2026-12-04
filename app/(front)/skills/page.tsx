@@ -10,7 +10,7 @@ import { PERSON_ID, PERSON_NAME, absoluteUrl, pageMetadata } from "@/lib/seo/sit
 export const metadata: Metadata = pageMetadata({
   title: "Skills",
   description:
-    "Tech stack and skills of Muhammad Akmal: back end development with PHP, Node.js and MySQL, plus full stack work with HTML, CSS, Bootstrap and Tailwind CSS.",
+    "Muhammad Akmal's tech stack: back end with PHP, Node.js and MySQL, plus front end with HTML, CSS and Tailwind CSS.",
   path: "/skills",
 });
 

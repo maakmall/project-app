@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contact Muhammad Akmal for freelance web development, job opportunities or collaboration. Send a message or reach out via email, LinkedIn or GitHub.",
+    "Hire Muhammad Akmal for freelance web development or a full-time role. Send a message or reach out via email or LinkedIn.",
   path: "/contact",
 });
 

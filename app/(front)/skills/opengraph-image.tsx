@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ title: "Skills & Tech Stack" });
+  return renderOgImage({ title: "Skills & Tech Stack", cta: "See my projects" });
 }
