@@ -29,6 +29,9 @@ export const SITE_KEYWORDS = [
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/** Bump when the home share image changes: its URL has no hash, so social scrapers cache it. */
+const HOME_OG_VERSION = 2;
+
 export const absoluteUrl = (path = "/") => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
 /**
@@ -60,14 +63,14 @@ export function pageMetadata({
       // The home page sits in the (front) group, so the root opengraph-image is linked
       // by hand; the other pages get theirs from their own opengraph-image file.
       ...(path === "/"
-        ? { firstName: "Muhammad", lastName: "Akmal", username: "maakmall", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${PERSON_NAME}, ${JOB_TITLE}` }] }
+        ? { firstName: "Muhammad", lastName: "Akmal", username: "maakmall", images: [{ url: `/opengraph-image?v=${HOME_OG_VERSION}`, width: 1200, height: 630, alt: `${PERSON_NAME}, ${JOB_TITLE}` }] }
         : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      ...(path === "/" ? { images: ["/twitter-image"] } : {}),
+      ...(path === "/" ? { images: [`/twitter-image?v=${HOME_OG_VERSION}`] } : {}),
     },
   };
 }
